@@ -53,3 +53,10 @@ main .section:has(.service-grid){background:var(--navy)}
 .library-heading{margin-top:48px}.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.contact-card .small{margin-top:8px}.contact-card .small[hidden]{display:none}.footer-grid>div{min-width:0}.footer a{overflow-wrap:anywhere}
 @media(max-width:1000px){.approach-section .approach-layout{gap:32px}.featured-guide{gap:24px}}
 @media(max-width:700px){.approach-section .approach-layout,.about-hero .split,.service-details .detail,.featured-guide,.library-grid{grid-template-columns:1fr;gap:24px}.approach-steps .line-card{grid-template-columns:30px minmax(0,1fr);gap:8px 10px;padding:16px 0}.featured-guide .feature-aside{border-left:0;border-top:1px solid #47769b;padding:20px 0 0}.about-hero .portrait{max-width:none}.library-heading{margin-top:32px}}
+
+/* V4: accessibility and final layout polish */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(65px,1fr));gap:10px;padding:0;list-style:none}.state-grid li{border:1px solid var(--line);padding:8px;text-align:center;background:white}.article li+li{margin-top:8px}.article h2{scroll-margin-top:20px}.dark a:focus-visible,.footer a:focus-visible{outline-color:#fff}.contact-note a{overflow-wrap:anywhere}.nav nav[hidden]{display:none}.portrait-stage img{object-position:center 40%}.featured-guide a:focus-visible{outline-color:white}.menu-toggle span{font-size:16px}.center .actions{justify-content:center} @media(max-width:700px){.article h2{font-size:28px}.resources-grid{grid-template-columns:1fr}.nav{column-gap:8px}} @media(max-width:360px){.nav .brand-name{font-size:19px}.nav .brand-sub{font-size:8px}}
+
+/* V4 source merge */
+main .section:has(.service-grid):not(.dark){background:var(--paper)}
+@media(max-width:1000px){.nav nav a{min-height:44px}}

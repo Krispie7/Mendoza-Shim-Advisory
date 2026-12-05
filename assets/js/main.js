@@ -23,5 +23,10 @@
       img.src = config.portraitPath;
     });
   }
+  document.querySelectorAll('[data-optimized-portrait]').forEach(img => {
+    const fallback = () => { if (img.dataset.fallbackUsed) return; img.dataset.fallbackUsed = 'true'; img.removeAttribute('srcset'); img.src = config.portraitPath; };
+    img.addEventListener('error', fallback);
+    if (img.complete && !img.naturalWidth) fallback();
+  });
   document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 })();
