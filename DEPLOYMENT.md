@@ -1,0 +1,15 @@
+# Mendoza-Shim Advisory Group — V4 source-merged release candidate
+Canonical origin: https://mendozashimadvisory.com. Source: GitHub ZIP supplied by owner (commit fa8fe8661a256751b35e231cdd2a25f115762424). No live deployment or remote repository write performed.
+
+## Changes
+Original 11 page filenames, page layouts and core copy retained; three new guides; expanded existing guides and legal pages; social cards, sitemap, canonical metadata, accessibility refinements, responsive WebP portrait with original fallback, security headers and Facebook links. Calendly config unchanged; direct booking links work without JS. Existing phone and SMS destinations retained. No tracking, lead forms or external font requests introduced.
+
+## Deployment
+1. Back up existing GitHub main and create a V4 branch. Copy contents of `site/` into the existing repository root (where index.html currently lives); keep existing deployment settings and any files added since the supplied commit. Do not copy the outer folder or documentation into the public assets directory.
+2. Preview using existing Cloudflare workflow. Use Cloudflare Access if private preview required; noindex/robots are not access controls. Test home, all pages, old service anchors, 320/375/768/1024/1440 widths, menu keyboard/Escape/resize, portrait, all contact links, Facebook, and JS-disabled behavior. Check Lighthouse and accessibility. Verify CSP and actual headers, 404 status, HTTPS, primary host and alternate host redirects. Confirm extensionless canonical routes resolve and .html redirects work; if hosting differs, update canonicals/sitemap accordingly.
+3. Obtain owner and applicable compliance approval: verify legal name, advisor title, phone, email, state licenses/lines of authority, agency/DBA registration, carrier appointments, required license numbers/advertising and referral/compensation disclosures, Marketplace obligations, product and educational claims. Verify privacy policy against actual data handling, hosting logs, Calendly, CRM, sharing, retention and state-specific rights. No legal certification or carrier approval is implied.
+4. After approval run `python prepare_launch.py --domain https://mendozashimadvisory.com --approve` from this extracted package; copy updated site files to branch. This removes prelaunch index restrictions except 404 meta noindex. Preview environments should remain separately private/noindex.
+5. Merge and deploy through existing GitHub/Cloudflare workflow. Confirm live `robots.txt`, `sitemap.xml`, page source, headers, status codes and canonical redirects. Check no platform noindex remains; verify domain in Google Search Console and submit sitemap; refresh Facebook sharing debugger. Roll back via previous deployment or revert commit if necessary.
+
+## Notes
+No Worker configuration was in the original ZIP; retain dashboard setup. Original README retained outside public assets as ORIGINAL-README.md. The existing robots block is retained until approval; blocked crawlers may not see noindex directives, so use access controls if necessary. Do not change SMS marketing or tracking practices without separate approval.
